@@ -3,7 +3,7 @@
 #include <string.h>
 #include "clothing.h"
 
-// загр из файла
+
 void load_CL(clothing_list *list, const char *filename) {
 
     FILE *f = fopen(filename, "r");
@@ -19,7 +19,7 @@ void load_CL(clothing_list *list, const char *filename) {
     fclose(f);
 }
 
-// сохр в файл
+
 void save_CL(clothing_list *list, const char *filename) {
 
     FILE *f = fopen(filename, "w");
@@ -33,7 +33,7 @@ void save_CL(clothing_list *list, const char *filename) {
     fclose(f);
 }
 
-// чистка
+
 void free_CL(clothing_list *list) {
 
     clothing *curr = list->fr;
@@ -47,7 +47,7 @@ void free_CL(clothing_list *list) {
     list->n = 0;
 }
 
-// добавить элемент
+
 void add_CL(clothing_list *list, int id, const char *name, const char *brand, const char *siz, float price, int quant) {
 
     clothing *new_item = (clothing*)malloc(sizeof(clothing));
@@ -71,7 +71,7 @@ void add_CL(clothing_list *list, int id, const char *name, const char *brand, co
     list->n++;
 }
 
-// вывод
+
 void print_CL(clothing_list *list) {
 
     if (list->fr == NULL) {
@@ -88,7 +88,7 @@ void print_CL(clothing_list *list) {
     printf("\n");
 }
 
-// удаление
+
 void del_CL(clothing_list *list, int index) {
 
     if (index < 0 || index >= list->n) {
@@ -112,7 +112,7 @@ void del_CL(clothing_list *list, int index) {
     printf("Delete successfully.\n");
 }
 
-// редакт
+
 void edit_CL(clothing_list *list) {
 
     if (list->fr == NULL) {
@@ -122,7 +122,7 @@ void edit_CL(clothing_list *list) {
 
     int index;
     printf("Enter the number to edit: ");
-    while (getchar() != '\n'); // чистка буфера
+    while (getchar() != '\n'); // Г·ГЁГ±ГІГЄГ  ГЎГіГґГҐГ°Г 
     scanf("&i", &index);
     index--;
 
@@ -163,7 +163,7 @@ void edit_CL(clothing_list *list) {
     }
 }
 
-// поиск по размеру или бренду
+
 void search_CL(clothing_list *list) {
 
     int choice;
